@@ -96,7 +96,7 @@ The motion sensor turns on when the detector reports motion, and turns off after
 
 ## Requirements
 
-- Home Assistant 2024.11 or newer
+- Home Assistant 2026.11 or newer
 - A Gira or Jung eNet Smart Home server reachable from Home Assistant
 - A user account on the Enet server
 

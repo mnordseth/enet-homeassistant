@@ -26,11 +26,21 @@ async def async_setup_devices(hass, entry, hub):
     # create/update all current devices found in controller ensuring devices that only generate events also gets registered
     for enet_device in hub.devices:
         _LOGGER.debug("add_device() %s", enet_device)
-        enet_device.hass_device_entry = dev_reg.async_get_or_create(
-            config_entry_id=entry.entry_id,
-            via_device_id=controller.id,
-            **get_device_info(enet_device),
-        )
+        device_info = get_device_info(enet_device)
+        if hasattr(dev_reg, "async_get_or_create_from_info"):
+            # Home Assistant 2026.12+: DeviceInfo is a dataclass, and unpacking
+            # it is deprecated
+            device_info.via_device_id = controller.id
+            enet_device.hass_device_entry = dev_reg.async_get_or_create_from_info(
+                config_entry_id=entry.entry_id,
+                device_info=device_info,
+            )
+        else:
+            enet_device.hass_device_entry = dev_reg.async_get_or_create(
+                config_entry_id=entry.entry_id,
+                via_device_id=controller.id,
+                **device_info,
+            )
 
     await async_assign_floors(hass, entry, hub)
 
