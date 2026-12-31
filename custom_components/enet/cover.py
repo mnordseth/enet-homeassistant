@@ -2,11 +2,10 @@
 
 import logging
 from homeassistant.components.cover import (
-    ATTR_POSITION,
-    ATTR_TILT_POSITION,
+    CoverDeviceClass,
     CoverEntity,
     CoverEntityFeature,
-    CoverDeviceClass
+    CoverServiceArgument,
 )
 
 from custom_components.enet.enet_data.enums import ChannelApplicationMode, ChannelTypeFunctionName
@@ -109,7 +108,7 @@ class EnetCover(EnetBaseChannelEntity, CoverEntity):
 
     async def async_set_cover_position(self, **kwargs) -> None:
         """Move the cover to a specific position."""
-        enet_position = 100 - kwargs[ATTR_POSITION]
+        enet_position = 100 - kwargs[CoverServiceArgument.POSITION]
         await self.channel.set_value(ChannelTypeFunctionName.COVER_POSITION, enet_position)
         self.async_write_ha_state()
 
@@ -130,7 +129,7 @@ class EnetCover(EnetBaseChannelEntity, CoverEntity):
 
     async def async_set_cover_tilt_position(self, **kwargs) -> None:
         """Move the cover tilt to a specific position."""
-        enet_tilt_position = 100 - kwargs[ATTR_TILT_POSITION]
+        enet_tilt_position = 100 - kwargs[CoverServiceArgument.TILT_POSITION]
         await self.channel.set_value(ChannelTypeFunctionName.TILT_POSITION, enet_tilt_position)
         self.async_write_ha_state()
 
